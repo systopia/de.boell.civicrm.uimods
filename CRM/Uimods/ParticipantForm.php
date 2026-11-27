@@ -15,17 +15,20 @@
 | written permission from the original author(s).        |
 +--------------------------------------------------------*/
 
+declare(strict_types = 1);
+
 /**
  * Changes the custom data form elements, hides storno mail checkbox and
  * the custom message field
  */
 class CRM_Uimods_ParticipantForm {
 
-  public static function buildFormHook($formName, &$form) {
+  public static function buildFormHook(string $formName, &$form): void {
 
     $script = file_get_contents(__DIR__ . '/../../js/participant_form.js');
-    CRM_Core_Region::instance('page-body')->add(array(
-      'script' => $script
-    ));
+    CRM_Core_Region::instance('page-body')->add([
+      'script' => $script,
+    ]);
   }
+
 }

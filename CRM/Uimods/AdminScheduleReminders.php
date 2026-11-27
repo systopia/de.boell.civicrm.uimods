@@ -20,25 +20,32 @@
  * be automatically sent
  * @see https://projekte.systopia.de/redmine/issues/6750
  */
-class CRM_Uimods_AdminScheduleReminders{
+
+declare(strict_types = 1);
+
+use CRM_Uimods_ExtensionUtil as E;
+
+class CRM_Uimods_AdminScheduleReminders {
 
   /**
    * Gives a warning message when saving a reminder message that this reminder will
    * be automatically sent
    * @see https://projekte.systopia.de/redmine/issues/6750
    */
-  public static function createUserWarning($formName, &$form) {
+  public static function createUserWarning($formName, &$form): void {
     CRM_Core_Session::setStatus(
-      "Wenn der Reminder für heute konfiguriert ist, dann wird er innerhalb der nächsten 10 Minuten automatisch an alle Teilnehmer verschickt. Bitte den Inhalt der Email gegenchecken.",
-      ts("Event Reminder Warning"),
-      "error",
-      array('unique' => true, 'expires' => 0));
+      // phpcs:ignore Generic.Files.LineLength.TooLong
+      'Wenn der Reminder für heute konfiguriert ist, dann wird er innerhalb der nächsten 10 Minuten automatisch an alle Teilnehmer verschickt. Bitte den Inhalt der Email gegenchecken.',
+      E::ts('Event Reminder Warning'),
+      'error',
+      ['unique' => TRUE, 'expires' => 0]);
   }
 
-
-  public static function validate_reminder(&$fields, &$files, &$form, &$errors) {
-    if (empty($fields['absolute_date']) && empty($fields['start_action_offset'])) {
-      $errors['absolute_date']       = "Bitte setzen Sie ein gültiges Versand-Datum für den Reminder</br></br> Wenn noch kein Versand-Termin feststeht, kann man die Erinnerung auch bis auf weiteres deaktivieren.";
+  public static function validate_reminder(&$fields, &$files, &$form, &$errors): void {
+    if (($fields['absolute_date'] ?? '') === '' && ($fields['start_action_offset'] ?? '') === '') {
+      // phpcs:ignore Generic.Files.LineLength.TooLong
+      $errors['absolute_date'] = 'Bitte setzen Sie ein gültiges Versand-Datum für den Reminder</br></br> Wenn noch kein Versand-Termin feststeht, kann man die Erinnerung auch bis auf weiteres deaktivieren.';
     }
   }
+
 }

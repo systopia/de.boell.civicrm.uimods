@@ -19,6 +19,9 @@
  *  - Remove is_archive search attribute
  * #11961
  */
+
+declare(strict_types = 1);
+
 class CRM_Uimods_MailingSearch {
 
   /**
@@ -26,10 +29,11 @@ class CRM_Uimods_MailingSearch {
    * in civicrm/mailing/browse/archived
    * see #11961
    */
-  public static function removeIsArchiveSearchOption() {
+  public static function removeIsArchiveSearchOption(): void {
     $script = file_get_contents(__DIR__ . '/../../js/is_archive_mods.js');
-    CRM_Core_Region::instance('page-footer')->add(array(
+    CRM_Core_Region::instance('page-footer')->add([
       'script' => $script,
-    ));
+    ]);
   }
+
 }

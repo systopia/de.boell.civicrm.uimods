@@ -14,6 +14,8 @@
 | written permission from the original author(s).        |
 +--------------------------------------------------------*/
 
+declare(strict_types = 1);
+
 /**
  * Basic configuration values
  */
@@ -26,7 +28,7 @@ class CRM_Uimods_Config {
   /**
    * get the "geschäftlich" location type id
    */
-  public static function getBusinessLocationType() {
+  public static function getBusinessLocationType(): int {
     return 8;
   }
 
@@ -35,9 +37,10 @@ class CRM_Uimods_Config {
    */
   public static function getEmployerRelationshipID() {
     if (self::$custom_employee_relation_id === NULL) {
-      $relationship_type = civicrm_api3('RelationshipType', 'getsingle', array(
+      $relationship_type = civicrm_api3('RelationshipType', 'getsingle', [
         'name_a_b' => 'Mitarbeiter_von',
-        'return'   => 'id'));
+        'return'   => 'id',
+      ]);
       self::$custom_employee_relation_id = $relationship_type['id'];
     }
     return self::$custom_employee_relation_id;
@@ -46,7 +49,7 @@ class CRM_Uimods_Config {
   /**
    * get the legacy employer relationship type id
    */
-  public static function getLegacyEmployerRelationshipID() {
+  public static function getLegacyEmployerRelationshipID(): int {
     return 5;
   }
 
@@ -54,8 +57,8 @@ class CRM_Uimods_Config {
    * get CustomGroup ID of the orgnisation_names
    */
   public static function getOrgnameGroupID() {
-    if (self::$orgname_group_id == NULL) {
-      $group = civicrm_api3('CustomGroup', 'getsingle', array('name' => 'organisation_name'));
+    if (self::$orgname_group_id === NULL) {
+      $group = civicrm_api3('CustomGroup', 'getsingle', ['name' => 'organisation_name']);
       self::$orgname_group_id = $group['id'];
     }
     return self::$orgname_group_id;
@@ -67,10 +70,10 @@ class CRM_Uimods_Config {
    *
    * @param $number  only supposed to be 1 or 2
    */
-  public static function getOrgnameField($number) {
+  public static function getOrgnameField($number): ?string {
     $fields = self::getOrgnameFields();
     foreach ($fields as $field) {
-      if ($field['name'] == "organisation_name_{$number}") {
+      if ($field['name'] === "organisation_name_{$number}") {
         return "custom_{$field['id']}";
       }
     }
@@ -81,11 +84,11 @@ class CRM_Uimods_Config {
    * get all the fields from the orgname field group
    */
   public static function getOrgnameFields() {
-    if (self::$orgname_fields == NULL) {
-      $query = civicrm_api3('CustomField', 'get', array(
+    if (self::$orgname_fields === NULL) {
+      $query = civicrm_api3('CustomField', 'get', [
         'custom_group_id' => self::getOrgnameGroupID(),
-        'options'         => array('limit' => 0),
-        ));
+        'options'         => ['limit' => 0],
+      ]);
       self::$orgname_fields = $query['values'];
     }
     return self::$orgname_fields;

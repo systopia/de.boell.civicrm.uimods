@@ -19,6 +19,9 @@
  *  - hide default greetings (email/postal)
  *  - hide preferred_mail_format, communication_style_id, sic_code
  */
+
+declare(strict_types = 1);
+
 class CRM_Uimods_MinorChanges {
 
   /**
@@ -26,17 +29,17 @@ class CRM_Uimods_MinorChanges {
    * injects JS to hide fields in the summary view
    * @param $page
    */
-  public static function pageRunHook(&$page) {
+  public static function pageRunHook(&$page): void {
     // add general UI mods
-    CRM_Core_Resources::singleton()->addVars('de.boell.civicrm.uimods', array(
-      'employer_html' => CRM_Uimods_EmployerRelationship::getCurrentEmployerHTML($page->get('cid'))
-    ));
+    CRM_Core_Resources::singleton()->addVars('de.boell.civicrm.uimods', [
+      'employer_html' => CRM_Uimods_EmployerRelationship::getCurrentEmployerHTML($page->get('cid')),
+    ]);
     $script2 = file_get_contents(__DIR__ . '/../../js/summary_view_mods.js');
     $custom_group_id = self::getCustomGroupID();
     $script2 = str_replace('__CUSTOM-GROUP-ID__', $custom_group_id, $script2);
-    CRM_Core_Region::instance('page-footer')->add(array(
+    CRM_Core_Region::instance('page-footer')->add([
       'script' => $script2,
-      ));
+    ]);
   }
 
   /**
@@ -44,11 +47,11 @@ class CRM_Uimods_MinorChanges {
    * @param $formName
    * @param $form
    */
-  public static function buildFormHook($formName, &$form) {
+  public static function buildFormHook($formName, &$form): void {
     $form_hook_script = file_get_contents(__DIR__ . '/../../js/minor_changes_form.js');
-    CRM_Core_Region::instance('page-footer')->add(array(
+    CRM_Core_Region::instance('page-footer')->add([
       'script' => $form_hook_script,
-    ));
+    ]);
   }
 
   /**
@@ -56,11 +59,11 @@ class CRM_Uimods_MinorChanges {
    * @param $formName
    * @param $form
    */
-  public static function buildFormHook_InlineEdit() {
+  public static function buildFormHook_InlineEdit(): void {
     $form_hook_inline_script = file_get_contents(__DIR__ . '/../../js/minor_changes_inline_form.js');
-    CRM_Core_Region::instance('page-footer')->add(array(
+    CRM_Core_Region::instance('page-footer')->add([
       'script' => $form_hook_inline_script,
-    ));
+    ]);
   }
 
   /**
@@ -68,11 +71,11 @@ class CRM_Uimods_MinorChanges {
    *
    * Print Report (Bericht drucken) shall be used instead (#11511)
    */
-  public static function buildFormHook_reportMenu() {
+  public static function buildFormHook_reportMenu(): void {
     $form_hook_inline_script = file_get_contents(__DIR__ . '/../../js/report_pdf_generation.js');
-    CRM_Core_Region::instance('page-footer')->add(array(
+    CRM_Core_Region::instance('page-footer')->add([
       'script' => $form_hook_inline_script,
-    ));
+    ]);
   }
 
   /**
@@ -80,31 +83,32 @@ class CRM_Uimods_MinorChanges {
    *
    * elements are specified directly in the js array defined in the remove_tokens.js
    */
-  public static function editTokens() {
+  public static function editTokens(): void {
 
     $script = file_get_contents(__DIR__ . '/../../js/remove_tokens.js');
 
-    CRM_Core_Region::instance('page-footer')->add(array(
+    CRM_Core_Region::instance('page-footer')->add([
       'script' => $script,
-    ));
+    ]);
   }
 
-  public static function build_search_form_hook() {
+  public static function build_search_form_hook(): void {
     $script = file_get_contents(__DIR__ . '/../../js/minor_changes_ammend_search_form.js');
 
-    CRM_Core_Region::instance('page-footer')->add(array(
+    CRM_Core_Region::instance('page-footer')->add([
       'script' => $script,
-    ));
+    ]);
   }
 
   /**
    * get CustomGroup ID of the orgnisation_names
    */
   public static function getCustomGroupID() {
-      $group = civicrm_api3('CustomGroup', 'get', array(
-        'sequential' => 1,
-        'name'       => "consent",
-      ));
-    return $group['id'];
+    $group = civicrm_api3('CustomGroup', 'get', [
+      'sequential' => 1,
+      'name'       => 'consent',
+    ]);
+    return $group['id'] ?? NULL;
   }
+
 }

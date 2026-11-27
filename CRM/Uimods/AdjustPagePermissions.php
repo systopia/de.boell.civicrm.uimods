@@ -14,6 +14,8 @@
 | written permission from the original author(s).        |
 +--------------------------------------------------------*/
 
+declare(strict_types = 1);
+
 /**
  * Implements overrides to the default page/form permissions
  */
@@ -22,18 +24,7 @@ class CRM_Uimods_AdjustPagePermissions {
   /**
    * Handle the civicrm_alterMenu hook
    */
-  public static function handleAlterMenu(&$items) {
-    /* Mailing stats, disabled with HBS-5925
-    /                re-enabled with HBS-8087
-    if (isset($items['civicrm/mailing/report'])) {
-      $items['civicrm/mailing/report']['access_arguments'] =
-        array(array('access Report Criteria', 'administer CiviCRM'), "or");
-    }
-    // Mailing stats, see HBS-5925
-    if (isset($items['civicrm/mailing/report/event'])) {
-      $items['civicrm/mailing/report/event']['access_arguments'] =
-        array(array('access Report Criteria', 'administer CiviCRM'), "or");
-    }*/
+  public static function handleAlterMenu(&$items): void {
   }
 
 }
