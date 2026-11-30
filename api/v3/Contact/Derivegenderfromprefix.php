@@ -20,6 +20,7 @@
 
 declare(strict_types = 1);
 
+// phpcs:ignore Generic.Metrics.CyclomaticComplexity.MaxExceeded, Generic.Metrics.CyclomaticComplexity.TooHigh
 function civicrm_api3_contact_derivegenderfromprefix($params): array {
   // maximum number to be processed
   $max_count = (int) ($params['max_count'] ?? 500);
@@ -29,22 +30,23 @@ function civicrm_api3_contact_derivegenderfromprefix($params): array {
     'Male'   => ['Herr'],
   ];
 
+  $gendersMap = _civicrm_api3_contact_derivegenderfromprefix_get_options_map('gender_id');
   $genders = [
-    'Male'   => CRM_Legacycode_OptionGroup::getValue('gender', 'männlich', 'label'),
-    'Female' => CRM_Legacycode_OptionGroup::getValue('gender', 'weiblich', 'label'),
+    'Male'   => $gendersMap['männlich'] ?? $gendersMap['Male'] ?? NULL,
+    'Female' => $gendersMap['weiblich'] ?? $gendersMap['Female'] ?? NULL,
   ];
 
-  if (($genders['Male'] ?? '') === '' || ($genders['Female'] ?? '') === '') {
+  if ($genders['Male'] === NULL || $genders['Female'] === NULL) {
     return civicrm_api3_create_error("Gender 'männlich' or 'weiblich' could not be resolved.");
   }
 
+  $prefixMap = _civicrm_api3_contact_derivegenderfromprefix_get_options_map('prefix_id');
   $prefix2gender = [];
   foreach ($mapping as $gender_name => $prefixes) {
     $gender_id = $genders[$gender_name];
     foreach ($prefixes as $prefix_label) {
-      $prefix_id = CRM_Legacycode_OptionGroup::getValue('individual_prefix', $prefix_label, 'label');
-      if ($prefix_id !== NULL && $prefix_id !== '') {
-        $prefix2gender[$prefix_id] = $gender_id;
+      if (isset($prefixMap[$prefix_label])) {
+        $prefix2gender[$prefixMap[$prefix_label]] = $gender_id;
       }
     }
   }
@@ -94,4 +96,25 @@ function civicrm_api3_contact_derivegenderfromprefix($params): array {
  */
 function _civicrm_api3_contact_derivegenderfromprefix_spec(&$params): void {
   $params['max_count']['api.required'] = 0;
+}
+
+/**
+ * Helper to build name/label to ID mapping for Contact field options.
+ *
+ * @param string $field
+ *
+ * @return array<string, int>
+ */
+function _civicrm_api3_contact_derivegenderfromprefix_get_options_map(string $field): array {
+  $options = Civi::entity('Contact')->getOptions($field);
+  $map = [];
+  foreach ($options as $option) {
+    if (($option['name'] ?? '') !== '') {
+      $map[$option['name']] = (int) $option['id'];
+    }
+    if (($option['label'] ?? '') !== '') {
+      $map[$option['label']] = (int) $option['id'];
+    }
+  }
+  return $map;
 }
