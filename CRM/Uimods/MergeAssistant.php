@@ -24,6 +24,10 @@ class CRM_Uimods_MergeAssistant {
 
   /**
    * Checks the current tuple for merge warnings and injects them as a popup
+   *
+   * @param CRM_Core_Form|object $form
+   *
+   * @return void
    */
   public static function injectMergeWarnings($form): void {
     $warnings = CRM_Uimods_MergeAssistant::getMergeWarnings($form->_cid, $form->_oid);
@@ -35,12 +39,12 @@ class CRM_Uimods_MergeAssistant {
   /**
    * Calculate a set of merge warnings for the given contact pair
    *
-   * @param integer $main_contact_id
+   * @param int|string $main_contact_id
    *    The main contact ID (i.e. the one prevailing)
-   * @param integer $other_contact_id
+   * @param int|string $other_contact_id
    *    The other contact ID (i.e. the one to be deleted)
    *
-   * @return array
+   * @return array<string>
    *   a list of merge warnings
    */
   public static function getMergeWarnings($main_contact_id, $other_contact_id): array {
@@ -77,7 +81,7 @@ class CRM_Uimods_MergeAssistant {
               SELECT COUNT(id)
               FROM civicrm_address
               WHERE master_id IN ({$conflicting_address_ids_string})");
-      if ($conflicting_addresses_shared) {
+      if (NULL !== $conflicting_addresses_shared) {
         // phpcs:ignore Generic.Files.LineLength.TooLong
         $merge_warnings[] = 'Bei diesen beiden Kontakten gibt es widersprüchliche geteilte Adressen. Diese werden beim Zusammenführen beschädigt und müssen im Nachgang korrigiert werden. Siehe <a href="/docs/merge-hinweise">HIER</a>.';
       }

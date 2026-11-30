@@ -26,22 +26,56 @@ class CRM_Uimods_CustomData {
   private const CUSTOM_DATA_HELPER_LOG_ERROR = 5;
 
   /**
-   * caches custom field data, indexed by group name */
-  protected static $custom_group2name       = NULL;
+   * caches custom field data, indexed by group name
+   *
+   * @var array<int|string, string>|null
+   */
+  protected static $custom_group2name = NULL;
+
+  /**
+   * @var array<int|string, string>|null
+   */
   protected static $custom_group2table_name = NULL;
-  protected static $custom_group_cache      = [];
+
+  /**
+   * @var array<string, array<string, mixed>>
+   */
+  protected static $custom_group_cache = [];
+
+  /**
+   * @var array<int|string, array<string, mixed>>
+   */
   protected static $custom_group_spec_cache = [];
-  protected static $custom_field_cache      = [];
 
+  /**
+   * @var array<int|string, array<string, mixed>>
+   */
+  protected static $custom_field_cache = [];
+
+  /**
+   * @var string|null
+   */
   protected $ts_domain = NULL;
-  protected $version   = self::CUSTOM_DATA_HELPER_VERSION;
 
+  /**
+   * @var string
+   */
+  protected $version = self::CUSTOM_DATA_HELPER_VERSION;
+
+  /**
+   * @param string|null $ts_domain
+   */
   public function __construct($ts_domain) {
     $this->ts_domain = $ts_domain;
   }
 
   /**
    * Log a message if the log level is high enough
+   *
+   * @param int $level
+   * @param string $message
+   *
+   * @return void
    */
   protected function log($level, $message) {
     if ($level >= self::CUSTOM_DATA_HELPER_LOG_LEVEL) {
@@ -52,6 +86,10 @@ class CRM_Uimods_CustomData {
   /**
    * will take a JSON source file and synchronise the
    * generic entity data with those specs
+   *
+   * @param string $source_file
+   *
+   * @return void
    */
   public function syncEntities($source_file) {
     $data = json_decode(file_get_contents($source_file), TRUE);
@@ -85,6 +123,10 @@ class CRM_Uimods_CustomData {
    * will take a JSON source file and synchronise the
    * OptionGroup/OptionValue data in the system with
    * those specs
+   *
+   * @param string $source_file
+   *
+   * @return void
    */
   public function syncOptionGroup($source_file) {
     $data = json_decode(file_get_contents($source_file), TRUE);
@@ -141,6 +183,10 @@ class CRM_Uimods_CustomData {
    * will take a JSON source file and synchronise the
    * CustomGroup/CustomField data in the system with
    * those specs
+   *
+   * @param string $source_file
+   *
+   * @return void
    */
   // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
   public function syncCustomGroup($source_file): void {
@@ -160,7 +206,7 @@ class CRM_Uimods_CustomData {
           if (!is_numeric($activity_type)) {
             $activity_type = self::getOptionValue('activity_type', $activity_type, 'name');
           }
-          if ($activity_type) {
+          if (NULL !== $activity_type) {
             $extends_list[] = $activity_type;
           }
         }
@@ -244,6 +290,11 @@ class CRM_Uimods_CustomData {
 
   /**
    * return the ID of the given entity (if exists)
+   *
+   * @param string $entity_type
+   * @param array<string, mixed>|null $selector
+   *
+   * @return array<string, mixed>|string|null
    */
   protected function getEntityID($entity_type, $selector) {
     if (!is_array($selector) || $selector === []) {
@@ -275,6 +326,11 @@ class CRM_Uimods_CustomData {
    * see if a given entity does already exist in the system
    * the $data blob should have a '_lookup' parameter listing the
    * lookup attributes
+   *
+   * @param string $entity_type
+   * @param array<string, mixed> $data
+   *
+   * @return array<string, mixed>|string|null
    */
   protected function identifyEntity($entity_type, $data) {
     $lookup_query = [
@@ -309,6 +365,11 @@ class CRM_Uimods_CustomData {
 
   /**
    * create a new entity
+   *
+   * @param string $entity_type
+   * @param array<string, mixed> $data
+   *
+   * @return array<string, mixed>|int
    */
   protected function createEntity($entity_type, $data) {
     // first: strip fields starting with '_'
@@ -324,7 +385,15 @@ class CRM_Uimods_CustomData {
   }
 
   /**
-   * create a new entity
+   * update an existing entity
+   *
+   * @param string $entity_type
+   * @param array<string, mixed> $requested_data
+   * @param array<string, mixed> $current_data
+   * @param array<string> $required_fields
+   * @param bool $force
+   *
+   * @return array<string, mixed>|int|null
    */
   // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
   protected function updateEntity(
@@ -381,6 +450,10 @@ class CRM_Uimods_CustomData {
 
   /**
    * translate all fields that are listed in the _translate list
+   *
+   * @param array<string, mixed> $data
+   *
+   * @return void
    */
   protected function translateStrings(&$data) {
     if (!isset($data['_translate']) || !is_array($data['_translate']) || $data['_translate'] === []) {
@@ -398,10 +471,12 @@ class CRM_Uimods_CustomData {
    * function to replace custom_XX notation with the more
    * stable "<custom_group_name>.<custom_field_name>" format
    *
-   * @param $data       array   key=>value data, keys will be changed
-   * @param $depth      int     recursively follow arrays
-   * @param $separator  string  separator to be used.
-   *                            examples are '.' (default) or '__' to avoid drupal form field id issues
+   * @param array<string, mixed> $data key=>value data, keys will be changed
+   * @param int $depth recursively follow arrays
+   * @param string $separator separator to be used.
+   *                          examples are '.' (default) or '__' to avoid drupal form field id issues
+   *
+   * @return void
    */
   public static function labelCustomFields(&$data, $depth = 1, $separator = '.') {
     if ($depth <= 0) {
@@ -440,8 +515,10 @@ class CRM_Uimods_CustomData {
    *
    * @note This is intended for use with APIv3, since APIv4 already has a similar thing built in
    *
-   * @param $field_id   string the field ID
-   * @param $separator  string the separator to used, by default '.'
+   * @param int|string $field_id the field ID
+   * @param string $separator the separator to used, by default '.'
+   *
+   * @return string
    *
    * @see getFieldIdentifier
    */
@@ -450,8 +527,8 @@ class CRM_Uimods_CustomData {
     self::cacheCustomFields([$field_id]);
 
     // get custom field
-    $custom_field = self::$custom_field_cache[$field_id];
-    if ($custom_field) {
+    if (isset(self::$custom_field_cache[$field_id])) {
+      $custom_field = self::$custom_field_cache[$field_id];
       $group_name = self::getGroupName($custom_field['custom_group_id']);
       return "{$group_name}{$separator}{$custom_field['name']}";
     }
@@ -461,48 +538,40 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get the specs/definition of the field
-   * @param int $field_id
-   * @return array field specs
+   *
+   * @param int|string $field_id
+   *
+   * @return array<string, mixed>|null field specs
    */
-  public static function getFieldSpecs($field_id) {
+  public static function getFieldSpecs($field_id): ?array {
     // just to be on the safe side
     self::cacheCustomFields([$field_id]);
 
-    // get custom field
-    $custom_field = self::$custom_field_cache[$field_id];
-    if ($custom_field) {
-      return $custom_field;
-    }
-
-    return NULL;
+    return self::$custom_field_cache[$field_id] ?? NULL;
   }
 
   /**
    * Get the specs/definition of the group
    *
    * @param int|string $group_id group id or string
-   * @return array group specs
+   *
+   * @return array<string, mixed>|null group specs
    */
-  public static function getGroupSpecs($group_id) {
+  public static function getGroupSpecs($group_id): ?array {
     // just to be on the safe side
     self::cacheCustomGroupSpecs([$group_id]);
 
-    // get custom field
-    $custom_group = self::$custom_group_spec_cache[$group_id];
-    if ($custom_group) {
-      return $custom_group;
-    }
-
-    return NULL;
+    return self::$custom_group_spec_cache[$group_id] ?? NULL;
   }
 
   /**
    * internal function to replace "<custom_group_name>.<custom_field_name>"
    * in the data array with the custom_XX notation.
    *
-   * @param $data          array  key=>value data, keys will be changed
-   * @param $customgroups  array  if given, restrict to those groups
+   * @param array<string, mixed> $data key=>value data, keys will be changed
+   * @param array<string>|null $customgroups if given, restrict to those groups
    *
+   * @return void
    */
   public static function resolveCustomFields(&$data, $customgroups = NULL) {
     // first: find out which ones to cache
@@ -540,10 +609,15 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get CustomField entity (cached)
+   *
+   * @param string $custom_group_name
+   * @param string $custom_field_name
+   *
+   * @return string|null
    */
   public static function getCustomFieldKey($custom_group_name, $custom_field_name) {
     $field = self::getCustomField($custom_group_name, $custom_field_name);
-    if ($field) {
+    if ($field !== NULL) {
       return 'custom_' . $field['id'];
     }
 
@@ -552,6 +626,11 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get CustomField entity (cached)
+   *
+   * @param string $custom_group_name
+   * @param string|int $custom_field_name
+   *
+   * @return array<string, mixed>|null
    */
   public static function getCustomField($custom_group_name, $custom_field_name) {
     self::cacheCustomGroups([$custom_group_name]);
@@ -565,6 +644,10 @@ class CRM_Uimods_CustomData {
 
   /**
    * Precache a list of custom groups
+   *
+   * @param array<int|string> $custom_group_names
+   *
+   * @return void
    */
   public static function cacheCustomGroups($custom_group_names) {
     foreach ($custom_group_names as $custom_group_name) {
@@ -585,6 +668,10 @@ class CRM_Uimods_CustomData {
 
   /**
    * Precache a list of custom fields
+   *
+   * @param array<int|string> $custom_field_ids
+   *
+   * @return void
    */
   public static function cacheCustomFields($custom_field_ids) {
     // first: check if they are already cached
@@ -610,7 +697,9 @@ class CRM_Uimods_CustomData {
   /**
    * Precache a list of custom fields
    *
-   * @param array $custom_group_ids list of custom group IDs or names
+   * @param array<int|string> $custom_group_ids list of custom group IDs or names
+   *
+   * @return void
    */
   public static function cacheCustomGroupSpecs($custom_group_ids) {
     // first: check if they are already cached
@@ -637,7 +726,7 @@ class CRM_Uimods_CustomData {
   /**
    * Get a mapping: custom_group_id => custom_group_name
    *
-   * @return array
+   * @return array<int|string, string>
    *   mapping custom_group_id => custom_group_name
    */
   public static function getGroup2Name() {
@@ -649,6 +738,8 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get a mapping: custom_group_id => table_name
+   *
+   * @return array<int|string, string>
    */
   public static function getGroup2TableName() {
     if (self::$custom_group2table_name === NULL) {
@@ -659,6 +750,8 @@ class CRM_Uimods_CustomData {
 
   /**
    * Load group data (all groups)
+   *
+   * @return void
    */
   protected static function loadGroups() {
     self::$custom_group2name = [];
@@ -675,6 +768,10 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get the internal name of a custom gruop
+   *
+   * @param int|string $custom_group_id
+   *
+   * @return string
    */
   public static function getGroupName($custom_group_id) {
     $group2name = self::getGroup2Name();
@@ -697,11 +794,10 @@ class CRM_Uimods_CustomData {
    *
    * @todo make it more efficient?
    *
-   * @param array $params
-   *   the parameter array as used by the API
+   * @param array<string, mixed> $params the parameter array as used by the API
+   * @param array<string>|null $group_names list of group names to process. Default is: all
    *
-   * @param array $group_names
-   *   list of group names to process. Default is: all
+   * @return void
    */
   public static function unREST(&$params, $group_names = NULL) {
     if (!is_array($group_names)) {
@@ -736,6 +832,10 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get the table of a certain group
+   *
+   * @param string $group_name
+   *
+   * @return string|null
    */
   public static function getGroupTable($group_name) {
     $id2name = self::getGroup2Name();
@@ -752,6 +852,10 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get group ID
+   *
+   * @param string $group_name
+   *
+   * @return int|string|null
    */
   public static function getGroupID($group_name) {
     $id2name = self::getGroup2Name();
@@ -765,6 +869,12 @@ class CRM_Uimods_CustomData {
   /**
    * Generates the following SQL join statment:
    * "LEFT JOIN {$group_table_name} AS {$table_alias} ON {$table_alias}.entity_id = {$join_entity_id}"
+   *
+   * @param string $group_name
+   * @param string $table_alias
+   * @param int|string $join_entity_id
+   *
+   * @return string
    */
   public static function createSQLJoin($group_name, $table_alias, $join_entity_id) {
     // cache the groups used
@@ -775,17 +885,13 @@ class CRM_Uimods_CustomData {
   /**
    * Get the current field value from CiviCRM's pre-hook structure
    *
-   * @param $params array
-   *   pre-hook data
+   * @param array<string, mixed> $params pre-hook data
+   * @param int|string|null $field_id custom field ID
    *
-   * @param $field_id string
-   *   custom field ID
-   *
-   * @return mixed
-   *   the current value
+   * @return mixed the current value
    */
   public static function getPreHookCustomDataValue($params, $field_id) {
-    if ($field_id) {
+    if ($field_id !== NULL && $field_id !== '') {
       if (isset($params['custom'][$field_id][-1])) {
         $field_data = $params['custom'][$field_id][-1];
         return $field_data['value'];
@@ -800,17 +906,14 @@ class CRM_Uimods_CustomData {
   /**
    * Set a field value in CiviCRM's pre-hook structure right in the pre hook data
    *
-   * @param $params array
-   *    pre-hook data
+   * @param array<string, mixed> $params pre-hook data
+   * @param int|string|null $field_id custom field ID
+   * @param mixed $value the new value
    *
-   * @param $field_id string
-   *    custom field ID
-   *
-   * @param $value mixed
-   *    the new value
+   * @return void
    */
   public static function setPreHookCustomDataValue(&$params, $field_id, $value) {
-    if ($field_id) {
+    if ($field_id !== NULL && $field_id !== '') {
       if (isset($params['custom'])) {
         if (isset($params['custom'][$field_id][-1])) {
           // update custom field data record
@@ -830,12 +933,13 @@ class CRM_Uimods_CustomData {
   }
 
   /**
-   * @param $field_id
-   * @param $value
-   * @return array
+   * @param int|string|null $field_id
+   * @param mixed $value
+   *
+   * @return array<string, mixed>|null
    */
-  protected static function generatePreHookCustomDataRecord($field_id, $value) {
-    if ($field_id) {
+  protected static function generatePreHookCustomDataRecord($field_id, $value): ?array {
+    if ($field_id !== NULL && $field_id !== '') {
       $field_specs = self::getFieldSpecs($field_id);
       $group_specs = self::getGroupSpecs($field_specs['custom_group_id']);
       return [
@@ -854,6 +958,10 @@ class CRM_Uimods_CustomData {
 
   /**
    * Get CustomField entity (cached)
+   *
+   * @param array<string> $custom_group_names
+   *
+   * @return array<int, array<string, mixed>>
    */
   public static function getCustomFieldsForGroups($custom_group_names) {
     self::cacheCustomGroups($custom_group_names);
@@ -874,25 +982,13 @@ class CRM_Uimods_CustomData {
    * This function was specifically introduced as 1:1 replacement
    *  for the deprecated CRM_Core_OptionGroup::getValue function
    *
-   * @param string $group_name
-   *   name of the group
+   * @param string $group_name name of the group
+   * @param int|string|null $label label/name of the requested option value
+   * @param string $label_field field to look in for the label, e.g. 'label' or 'name'
+   * @param string $label_type *ignored*
+   * @param string $value_field *ignored*
    *
-   * @param $label
-   *   label/name of the requested option value
-   *
-   * @param string $label_field
-   *   field to look in for the label, e.g. 'label' or 'name'
-   *
-   * @param string $label_type
-   *   *ignored*
-   *
-   * @param string $value_field
-   *   *ignored*
-   *
-   * @return string
-   *   value of the OptionValue entity if found
-   *
-   * @throws Exception
+   * @return string|null value of the OptionValue entity if found
    */
   public static function getOptionValue(
     $group_name,

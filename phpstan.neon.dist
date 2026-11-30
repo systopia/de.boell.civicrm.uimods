@@ -1,3 +1,6 @@
+includes:
+	- phpstan-baseline.neon
+
 parameters:
 	civicrm:
 		# The class \CRM_Core_Smarty provides various methods. Methods that are
@@ -31,7 +34,6 @@ parameters:
 		- Civi\Core\Event\GenericHookEvent
 		- CRM_Core_Config
 		- CRM_Core_DAO
-		- CRM_Core_Region
 		- civicrm_api3
 	earlyTerminatingMethodCalls:
 		CRM_Core_Error:

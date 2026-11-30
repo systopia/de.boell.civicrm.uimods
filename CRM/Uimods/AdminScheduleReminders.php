@@ -30,6 +30,12 @@ class CRM_Uimods_AdminScheduleReminders {
   /**
    * Gives a warning message when saving a reminder message that this reminder will
    * be automatically sent
+   *
+   * @param string $formName
+   * @param CRM_Core_Form $form
+   *
+   * @return void
+   *
    * @see https://projekte.systopia.de/redmine/issues/6750
    */
   public static function createUserWarning($formName, &$form): void {
@@ -41,6 +47,16 @@ class CRM_Uimods_AdminScheduleReminders {
       ['unique' => TRUE, 'expires' => 0]);
   }
 
+  /**
+   * Validates schedule reminder form submission
+   *
+   * @param array<string, mixed> $fields
+   * @param array<string, mixed> $files
+   * @param CRM_Core_Form $form
+   * @param array<string, mixed> $errors
+   *
+   * @return void
+   */
   public static function validate_reminder(&$fields, &$files, &$form, &$errors): void {
     if (($fields['absolute_date'] ?? '') === '' && ($fields['start_action_offset'] ?? '') === '') {
       // phpcs:ignore Generic.Files.LineLength.TooLong

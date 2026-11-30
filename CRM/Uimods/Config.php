@@ -21,12 +21,25 @@ declare(strict_types = 1);
  */
 class CRM_Uimods_Config {
 
+  /**
+   * @var int|string|null
+   */
   private static $orgname_group_id = NULL;
-  private static $orgname_fields   = NULL;
+
+  /**
+   * @var array<int|string, array<string, mixed>>|null
+   */
+  private static $orgname_fields = NULL;
+
+  /**
+   * @var int|string|null
+   */
   private static $custom_employee_relation_id = NULL;
 
   /**
    * get the "geschäftlich" location type id
+   *
+   * @return int
    */
   public static function getBusinessLocationType(): int {
     return 8;
@@ -34,6 +47,8 @@ class CRM_Uimods_Config {
 
   /**
    * get the emplyer relationship type id
+   *
+   * @return int|string
    */
   public static function getEmployerRelationshipID() {
     if (self::$custom_employee_relation_id === NULL) {
@@ -48,6 +63,8 @@ class CRM_Uimods_Config {
 
   /**
    * get the legacy employer relationship type id
+   *
+   * @return int
    */
   public static function getLegacyEmployerRelationshipID(): int {
     return 5;
@@ -55,6 +72,8 @@ class CRM_Uimods_Config {
 
   /**
    * get CustomGroup ID of the orgnisation_names
+   *
+   * @return int|string
    */
   public static function getOrgnameGroupID() {
     if (self::$orgname_group_id === NULL) {
@@ -68,7 +87,9 @@ class CRM_Uimods_Config {
    * return the field name of the first field as
    * API parameter, i.e. "custom_xx"
    *
-   * @param $number  only supposed to be 1 or 2
+   * @param int|string $number only supposed to be 1 or 2
+   *
+   * @return string|null
    */
   public static function getOrgnameField($number): ?string {
     $fields = self::getOrgnameFields();
@@ -82,6 +103,8 @@ class CRM_Uimods_Config {
 
   /**
    * get all the fields from the orgname field group
+   *
+   * @return array<int|string, array<string, mixed>>
    */
   public static function getOrgnameFields() {
     if (self::$orgname_fields === NULL) {

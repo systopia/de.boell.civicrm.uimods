@@ -30,7 +30,8 @@ class CRM_Uimods_RegexTokens {
    *
    * Otherwise a fallback is used
    *
-   * @param $params array preg_match match result
+   * @param array<string, string> $params preg_match match result
+   *
    * @return string link string
    *
    * @see https://projekte.systopia.de/issues/9521
@@ -63,7 +64,7 @@ class CRM_Uimods_RegexTokens {
         'contact_id' => $params['contact_id'],
         'return'     => 'id,status_id,contact_id',
       ]);
-      if ($participants['count'] <> 1) {
+      if ((int) $participants['count'] !== 1) {
         return $FALLBACK;
       }
       $participant = reset($participants['values']);
@@ -87,6 +88,7 @@ class CRM_Uimods_RegexTokens {
 
     }
     catch (Exception $ex) {
+      // @ignoreException
       Civi::log()->debug('unregisterLink generation failed: ' . $ex->getMessage());
     }
 

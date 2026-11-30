@@ -22,6 +22,11 @@ class CRM_Uimods_OtherTokens {
 
   /**
    * Handles civicrm_tokens hook
+   *
+   * @param array<string, mixed> $tokens
+   *
+   * @return void
+   *
    * @see https://docs.civicrm.org/dev/en/master/hooks/hook_civicrm_tokens
    */
   public static function addTokens(&$tokens): void {
@@ -33,12 +38,20 @@ class CRM_Uimods_OtherTokens {
 
   /**
    * Handles civicrm_tokenValues hook
-   * @param $values - array of values, keyed by contact id
-   * @param $cids - array of contactIDs that the system needs values for.
-   * @param $job - the job_id
-   * @param $tokens - tokens used in the mailing - use this to check whether a token is being used
+   *
+   * @param array<int|string, array<string, mixed>> $values
+   *   array of values, keyed by contact id
+   * @param array<int|string>|array<string, mixed>|int|string|null $cids
+   *   array of contactIDs that the system needs values for.
+   * @param CRM_Core_DAO|string|null $job
+   *   the job_id
+   * @param array<string, mixed> $tokens
+   *   tokens used in the mailing - use this to check whether a token is being used
    *   and avoid fetching data for unneeded tokens
-   * @param $context - the class name
+   * @param string|null $context
+   *   the class name
+   *
+   * @return void
    *
    * @see https://docs.civicrm.org/dev/en/master/hooks/hook_civicrm_tokenValues
    */

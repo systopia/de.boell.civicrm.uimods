@@ -22,6 +22,11 @@ class CRM_Uimods_AddressTokens {
 
   /**
    * Handles civicrm_tokens hook
+   *
+   * @param array<string, mixed> $tokens
+   *
+   * @return void
+   *
    * @see https://docs.civicrm.org/dev/en/master/hooks/hook_civicrm_tokens
    */
   public static function addTokens(&$tokens): void {
@@ -58,12 +63,20 @@ class CRM_Uimods_AddressTokens {
 
   /**
    * Handles civicrm_tokenValues hook
-   * @param $values - array of values, keyed by contact id
-   * @param $cids - array of contactIDs that the system needs values for.
-   * @param $job - the job_id
-   * @param $tokens - tokens used in the mailing - use this to check whether a token is being used
-   *  and avoid fetching data for unneeded tokens
-   * @param $context - the class name
+   *
+   * @param array<int|string, array<string, mixed>> $values
+   *   array of values, keyed by contact id
+   * @param array<int|string>|array<string, mixed>|int|string|null $cids
+   *   array of contactIDs that the system needs values for.
+   * @param CRM_Core_DAO|string|null $job
+   *   the job_id
+   * @param array<string, mixed> $tokens
+   *   tokens used in the mailing - use this to check whether a token is being used
+   *   and avoid fetching data for unneeded tokens
+   * @param string|null $context
+   *   the class name
+   *
+   * @return void
    *
    * @see https://docs.civicrm.org/dev/en/master/hooks/hook_civicrm_tokenValues
    */
@@ -161,6 +174,10 @@ class CRM_Uimods_AddressTokens {
   /**
    * just check if the token list includes tokens that
    * require loading the master contact (address sharing)
+   *
+   * @param array<string> $token_list
+   *
+   * @return bool
    */
   protected static function includesMasterTokens($token_list): bool {
     foreach ($token_list as $token) {
@@ -174,6 +191,10 @@ class CRM_Uimods_AddressTokens {
   /**
    * just check if the token list includes the
    * "International Country" token
+   *
+   * @param array<string> $token_list
+   *
+   * @return bool
    */
   protected static function includesIntlToken($token_list): bool {
     foreach ($token_list as $token) {
@@ -187,7 +208,14 @@ class CRM_Uimods_AddressTokens {
   /**
    * loads all addresses with a given type for the contact list
    * If $load_master is true, the fields 'master', 'master_1' and 'master_2' will be popuplated
+   *
+   * @param array<int|string> $contact_ids
+   * @param int|string|null $location_type_id
+   * @param bool $load_master
+   *
+   * @return array<int|string, array<string, mixed>>
    */
+  // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
   protected static function loadAddresses($contact_ids, $location_type_id, $load_master = FALSE): array {
     // TODO: cache?
 
@@ -198,7 +226,7 @@ class CRM_Uimods_AddressTokens {
       'return'           => 'street_address,supplemental_address_1,supplemental_address_2,postal_code,city,country_id,master_id,contact_id',
       'options'          => ['limit' => 0],
     ];
-    if ($location_type_id) {
+    if ($location_type_id !== NULL && $location_type_id !== '') {
       $query_parameters['location_type_id'] = $location_type_id;
     }
     else {
@@ -211,7 +239,7 @@ class CRM_Uimods_AddressTokens {
     $contactId_2_masterAddressId  = [];
     foreach ($query['values'] as $address) {
       $contactId_2_address[$address['contact_id']] = $address;
-      if (isset($address['master_id']) && $address['master_id'] !== '' && $address['master_id'] !== NULL) {
+      if (isset($address['master_id']) && $address['master_id'] !== '') {
         $contactId_2_masterAddressId[$address['contact_id']] = $address['master_id'];
       }
     }
@@ -255,6 +283,8 @@ class CRM_Uimods_AddressTokens {
 
   /**
    * get a unique map location_type_id => token class name
+   *
+   * @return array<int|string, string>
    */
   public static function getLocationTypeMap(): array {
     $location_type_map = [];

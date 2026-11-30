@@ -23,6 +23,10 @@ class CRM_Uimods_AdjustPagePermissions {
 
   /**
    * Handle the civicrm_alterMenu hook
+   *
+   * @param array<string, mixed> $items
+   *
+   * @return void
    */
   public static function handleAlterMenu(&$items): void {
   }

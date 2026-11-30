@@ -23,6 +23,10 @@ class CRM_Uimods_MailingPermission {
 
   /**
    * Specify the new setting
+   *
+   * @param array<string, mixed> $permissions
+   *
+   * @return void
    */
   public static function specify(&$permissions): void {
     $prefix = ts('de.boell.civicrm.uimods') . ': ';
@@ -34,21 +38,29 @@ class CRM_Uimods_MailingPermission {
 
   /**
    * check the permission
+   *
+   * @param string $op
+   * @param string $objectName
+   * @param int|string|null $id
+   * @param array<string, mixed> $params
+   *
+   * @return void
+   *
+   * @throws CRM_Core_Exception
    */
   public static function check($op, $objectName, $id, $params): void {
-    if ($objectName == 'Mailing') {
+    if ($objectName === 'Mailing') {
       if (isset($params['approval_status_id'])
         && $params['approval_status_id'] !== ''
-        && $params['approval_status_id'] !== NULL
       ) {
         // somebody submitted the approval_status_id!
         // check if this would be a change:
-        if ($id) {
+        if ($id !== NULL && $id !== '') {
           $mailing = civicrm_api3('Mailing', 'getsingle', [
             'id'     => $id,
             'return' => 'approval_status_id',
           ]);
-          if ($mailing['approval_status_id'] == $params['approval_status_id']) {
+          if ((string) $mailing['approval_status_id'] === (string) $params['approval_status_id']) {
             // oops, not a change after all
             return;
           }
@@ -58,7 +70,7 @@ class CRM_Uimods_MailingPermission {
         if (!CRM_Core_Permission::check('mailing approval')) {
           // ...and they don't have the appropriate permission. ABORT!!
           // phpcs:ignore Generic.Files.LineLength.TooLong
-          throw new Exception('Sie haben nicht die Berechtigung Rundschreiben freizugeben. Speichern Sie das Rundschreiben als Entwurf und bitten Sie jemanden mit den enstsprechenden Berechtigungen, die Freischaltung vorzunehmen.', 1);
+          throw new CRM_Core_Exception('Sie haben nicht die Berechtigung Rundschreiben freizugeben. Speichern Sie das Rundschreiben als Entwurf und bitten Sie jemanden mit den enstsprechenden Berechtigungen, die Freischaltung vorzunehmen.', 1);
         }
       }
     }

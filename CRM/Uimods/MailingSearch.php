@@ -28,6 +28,8 @@ class CRM_Uimods_MailingSearch {
    * Inject Javascript to remove is archive option
    * in civicrm/mailing/browse/archived
    * see #11961
+   *
+   * @return void
    */
   public static function removeIsArchiveSearchOption(): void {
     $script = file_get_contents(__DIR__ . '/../../js/is_archive_mods.js');

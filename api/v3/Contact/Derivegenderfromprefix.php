@@ -20,6 +20,13 @@
 
 declare(strict_types = 1);
 
+/**
+ * Derive the contact's gender from the prefix given
+ *
+ * @param array<string, mixed> $params
+ *
+ * @return array<string, mixed>
+ */
 // phpcs:ignore Generic.Metrics.CyclomaticComplexity.MaxExceeded, Generic.Metrics.CyclomaticComplexity.TooHigh
 function civicrm_api3_contact_derivegenderfromprefix($params): array {
   // maximum number to be processed
@@ -93,6 +100,10 @@ function civicrm_api3_contact_derivegenderfromprefix($params): array {
 
 /**
  * API3 action specs
+ *
+ * @param array<string, mixed> $params
+ *
+ * @return void
  */
 function _civicrm_api3_contact_derivegenderfromprefix_spec(&$params): void {
   $params['max_count']['api.required'] = 0;

@@ -23,6 +23,12 @@ declare(strict_types = 1);
  */
 class CRM_Uimods_ParticipantForm {
 
+  /**
+   * @param string $formName
+   * @param CRM_Core_Form $form
+   *
+   * @return void
+   */
   public static function buildFormHook(string $formName, &$form): void {
 
     $script = file_get_contents(__DIR__ . '/../../js/participant_form.js');

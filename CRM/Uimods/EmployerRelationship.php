@@ -21,22 +21,40 @@ declare(strict_types = 1);
  * in association with shared addresses
  */
 class CRM_Uimods_EmployerRelationship {
-  protected static $_currently_edited_address_relevant       = FALSE;
-  protected static $_currently_editing_contact_id            = NULL;
+
+  /**
+   * @var bool
+   */
+  protected static $_currently_edited_address_relevant = FALSE;
+
+  /**
+   * @var int|string|null
+   */
+  protected static $_currently_editing_contact_id = NULL;
+
+  /**
+   * @var string|null
+   */
   protected static ?string $_currently_editing_address_location_type = NULL;
 
   /**
    * Find out wheter this address change is relevant
+   *
+   * @param string $op
+   * @param int|string|null $id
+   * @param array<string, mixed> $params
+   *
+   * @return void
    */
   public static function handleAddressPre($op, $id, $params): void {
     $master_id_changed      = FALSE;
     $business_location_type = FALSE;
 
-    if ($op == 'edit' || $op == 'create' || $op == 'delete') {
+    if (in_array($op, ['edit', 'create', 'delete'], TRUE)) {
       // copy params
       $address = $params;
       // check if attributes are missing
-      if ($id && (!isset($address['master_id'])
+      if ($id !== NULL && $id !== '' && (!isset($address['master_id'])
           || ($address['contact_id'] ?? '') === ''
           || ($address['location_type_id'] ?? '') === '')
       ) {
@@ -48,7 +66,7 @@ class CRM_Uimods_EmployerRelationship {
       }
 
       // store the contact_id
-      if (isset($address['contact_id']) && $address['contact_id'] !== '' && $address['contact_id'] !== NULL) {
+      if (isset($address['contact_id']) && $address['contact_id'] !== '') {
         self::$_currently_editing_contact_id = $address['contact_id'];
       }
       else {
@@ -57,8 +75,8 @@ class CRM_Uimods_EmployerRelationship {
       }
 
       // this change is relevant, if master_id is changed
-      if ((isset($address['master_id']) && $address['master_id'] !== '' && $address['master_id'] !== NULL)
-        || (isset($params['master_id']) && $params['master_id'] !== '' && $params['master_id'] !== NULL)
+      if ((isset($address['master_id']) && $address['master_id'] !== '')
+        || (isset($params['master_id']) && $params['master_id'] !== '')
       ) {
         $master_id_changed = TRUE;
       }
@@ -69,10 +87,9 @@ class CRM_Uimods_EmployerRelationship {
       // store the address type
       if (isset($address['location_type_id'])
         && $address['location_type_id'] !== ''
-        && $address['location_type_id'] !== NULL
       ) {
-        if ($address['location_type_id'] == CRM_Uimods_Config::getBusinessLocationType()
-            || $params['location_type_id'] == CRM_Uimods_Config::getBusinessLocationType()) {
+        if ((int) $address['location_type_id'] === CRM_Uimods_Config::getBusinessLocationType()
+            || (int) ($params['location_type_id'] ?? 0) === CRM_Uimods_Config::getBusinessLocationType()) {
           $business_location_type = TRUE;
         }
         else {
@@ -91,6 +108,12 @@ class CRM_Uimods_EmployerRelationship {
 
   /**
    * Trigger relationship sync if this was a relevant change
+   *
+   * @param string $op
+   * @param int|string|null $objectId
+   * @param object|array<string, mixed>|null $objectRef
+   *
+   * @return void
    */
   public static function handleAddressPost($op, $objectId, $objectRef): void {
     // if a relevant address has been manipulated, trigger sync!
@@ -102,6 +125,13 @@ class CRM_Uimods_EmployerRelationship {
 
   /**
    * check if we maybe want to delete this realtionship
+   *
+   * @param string $op
+   * @param int|string|null $objectId
+   * @param array<string, mixed> $params
+   *
+   * @return void
+   *
    * @see https://projekte.systopia.de/redmine/issues/5193
    */
   public static function handleRelationshipPre($op, $objectId, $params): void {
@@ -110,12 +140,21 @@ class CRM_Uimods_EmployerRelationship {
 
   /**
    * check if we maybe want to delete this realtionship
+   *
+   * @param string $op
+   * @param int|string|null $objectId
+   * @param object|array<string, mixed>|null $objectRef
+   *
+   * @return void
+   *
    * @see https://projekte.systopia.de/redmine/issues/5193
    */
   public static function handleRelationshipPost($op, $objectId, $objectRef): void {
-    if ($op != 'delete'
-      && $objectId
-      && $objectRef->relationship_type_id == CRM_Uimods_Config::getLegacyEmployerRelationshipID()
+    if ($op !== 'delete'
+      && $objectId !== NULL
+      && $objectId !== ''
+      && is_object($objectRef)
+      && (int) ($objectRef->relationship_type_id ?? 0) === CRM_Uimods_Config::getLegacyEmployerRelationshipID()
     ) {
       civicrm_api3('Relationship', 'delete', ['id' => $objectId]);
     }
@@ -123,6 +162,10 @@ class CRM_Uimods_EmployerRelationship {
 
   /**
    * Make sure the relations reflect the current address sharing status
+   *
+   * @param int|string|null $contact_id
+   *
+   * @return void
    */
   // phpcs:ignore Generic.Metrics.NestingLevel.TooHigh, Generic.Metrics.CyclomaticComplexity.MaxExceeded
   public static function synchroniseEmployerRelationships($contact_id): void {
@@ -160,7 +203,7 @@ class CRM_Uimods_EmployerRelationship {
     $master_id_to_contact_id = [];
     $master_address_ids = [];
     foreach ($addresses as $address) {
-      if (isset($address['master_id']) && $address['master_id'] !== '' && $address['master_id'] !== NULL) {
+      if (isset($address['master_id']) && $address['master_id'] !== '') {
         $master_address_ids[] = $address['master_id'];
       }
     }
@@ -191,7 +234,7 @@ class CRM_Uimods_EmployerRelationship {
           continue;
         }
 
-        if ($relationship['contact_id_b'] == $employer_id) {
+        if ((int) $relationship['contact_id_b'] === (int) $employer_id) {
           $connected_relationship = $relationship;
           $contact_employer_id = $employer_id;
           break;
@@ -212,7 +255,7 @@ class CRM_Uimods_EmployerRelationship {
           // but first: check if there isn't an inactive one
           $existing = NULL;
           foreach ($relationships as $relationship) {
-            if ($relationship['contact_id_b'] == $employer_id) {
+            if ((int) $relationship['contact_id_b'] === (int) $employer_id) {
               $start_date = ($relationship['start_date'] ?? '') === '' ?
                 '0000-00-00' :
                 date('Y-m-d', strtotime($relationship['start_date']));
@@ -227,7 +270,7 @@ class CRM_Uimods_EmployerRelationship {
             }
           }
 
-          if (isset($existing['id']) && $existing['id'] !== '' && $existing['id'] !== NULL) {
+          if (isset($existing['id']) && $existing['id'] !== '') {
             // there is one: simply set to active again
             civicrm_api3('Relationship', 'create', [
               'id'        => $existing['id'],
@@ -250,6 +293,7 @@ class CRM_Uimods_EmployerRelationship {
           }
         }
         catch (Exception $e) {
+          // @ignoreException
           error_log("de.boell.civicrm.uimods: Couldn't create/reactivate - " . $e->getMessage());
         }
       }
@@ -271,6 +315,7 @@ class CRM_Uimods_EmployerRelationship {
         ]);
       }
       catch (Exception $e) {
+        // @ignoreException
         error_log("de.boell.civicrm.uimods: Couldn't end relationship - " . $e->getMessage());
       }
     }
@@ -284,6 +329,10 @@ class CRM_Uimods_EmployerRelationship {
 
   /**
    * Generate the HTML content for the "employer" field
+   *
+   * @param int|string|null $contact_id
+   *
+   * @return string
    */
   public static function getCurrentEmployerHTML($contact_id): string {
     if ($contact_id === NULL || $contact_id === '' || $contact_id === 0) {
@@ -335,7 +384,9 @@ class CRM_Uimods_EmployerRelationship {
    * make sure there are no duplicate relationships,
    *  e.g. created by CiviCRM's brilliant address sharing algorithm
    *
-   * @return array consolidated relationships
+   * @param int|string $contact_id
+   *
+   * @return array<int|string, array<string, mixed>> consolidated relationships
    * @deprecated
    */
   protected static function consolidateRelationships($contact_id): array {
@@ -376,7 +427,10 @@ class CRM_Uimods_EmployerRelationship {
   }
 
   /**
-   * TODO
+   * @param array<int|string, array<string, mixed>> $relationships
+   *
+   * @return array<int|string, array<string, mixed>>
+   *
    * @deprecated
    */
   protected static function consolidateRelationshipTuple($relationships) {

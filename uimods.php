@@ -20,7 +20,14 @@ declare(strict_types = 1);
 require_once 'uimods.civix.php';
 
 /**
- * Implements hook_civicrm_pre().
+ * Hook implementation: hook_civicrm_pre().
+ *
+ * @param string $op
+ * @param string $objectName
+ * @param int|string|null $id
+ * @param array<string, mixed> $params
+ *
+ * @return void
  */
 function uimods_civicrm_pre($op, $objectName, $id, &$params) {
   if ($objectName === 'Address') {
@@ -35,7 +42,14 @@ function uimods_civicrm_pre($op, $objectName, $id, &$params) {
 }
 
 /**
- * Implements hook_civicrm_post().
+ * Hook implementation: hook_civicrm_post().
+ *
+ * @param string $op
+ * @param string $objectName
+ * @param int|string|null $objectId
+ * @param object|array<string, mixed>|null $objectRef
+ *
+ * @return void
  */
 function uimods_civicrm_post($op, $objectName, $objectId, &$objectRef) {
   if ($objectName === 'Address') {
@@ -47,9 +61,16 @@ function uimods_civicrm_post($op, $objectName, $objectId, &$objectRef) {
 }
 
 /**
- * Implements hook_civicrm_custom().
+ * Hook implementation: hook_civicrm_custom().
  *
- * Hook implementation: If custom organisation name is changed -> update organization_name
+ * If custom organisation name is changed -> update organization_name
+ *
+ * @param string $op
+ * @param int|string $groupID
+ * @param int|string $entityID
+ * @param array<string, mixed> $params
+ *
+ * @return void
  */
 function uimods_civicrm_custom($op, $groupID, $entityID, &$params) {
   if ($op === 'edit') {
@@ -58,20 +79,29 @@ function uimods_civicrm_custom($op, $groupID, $entityID, &$params) {
 }
 
 /**
- * Implements hook_civicrm_permission().
+ * Hook implementation: hook_civicrm_permission().
  *
- * Hook implementation: define permissions
+ * Define permissions
+ *
+ * @param array<string, mixed> $permissions
+ *
+ * @return void
  */
 function uimods_civicrm_permission(&$permissions) {
   CRM_Uimods_MailingPermission::specify($permissions);
 }
 
 /**
- * Implements hook_civicrm_pageRun().
+ * Hook implementation: hook_civicrm_pageRun().
  *
- * Hook implementation: Inject JS code adjusting summary view
+ * Inject JS code adjusting summary view
+ *
+ * @param CRM_Core_Page $page
+ *
+ * @return void
  */
 function uimods_civicrm_pageRun(&$page) {
+  /** @var string|null $page_name */
   $page_name = $page->getVar('_name');
   switch ($page_name) {
     case 'CRM_Contact_Page_View_Summary':
@@ -86,7 +116,12 @@ function uimods_civicrm_pageRun(&$page) {
 }
 
 /**
- * Implements hook_civicrm_buildForm().
+ * Hook implementation: hook_civicrm_buildForm().
+ *
+ * @param string $formName
+ * @param CRM_Core_Form $form
+ *
+ * @return void
  */
 // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
 function uimods_civicrm_buildForm($formName, &$form) {
@@ -152,7 +187,15 @@ function uimods_civicrm_buildForm($formName, &$form) {
 }
 
 /**
- * Implements hook_civicrm_validateForm().
+ * Hook implementation: hook_civicrm_validateForm().
+ *
+ * @param string $formName
+ * @param array<string, mixed> $fields
+ * @param array<string, mixed> $files
+ * @param CRM_Core_Form $form
+ * @param array<string, mixed> $errors
+ *
+ * @return void
  */
 function uimods_civicrm_validateForm($formName, &$fields, &$files, &$form, &$errors): void {
   if ($formName === 'CRM_Admin_Form_ScheduleReminders') {
@@ -161,9 +204,13 @@ function uimods_civicrm_validateForm($formName, &$fields, &$files, &$form, &$err
 }
 
 /**
- * Implements hook_civicrm_tokens().
+ * Hook implementation: hook_civicrm_tokens().
  *
- * Hook implementation: New Tokens
+ * New Tokens
+ *
+ * @param array<string, mixed> $tokens
+ *
+ * @return void
  */
 function uimods_civicrm_tokens(&$tokens): void {
   CRM_Uimods_NameTokens::addTokens($tokens);
@@ -172,9 +219,17 @@ function uimods_civicrm_tokens(&$tokens): void {
 }
 
 /**
- * Implements hook_civicrm_tokenValues().
+ * Hook implementation: hook_civicrm_tokenValues().
  *
- * Hook implementation: New Tokens
+ * New Tokens
+ *
+ * @param array<int|string, array<string, mixed>> $values
+ * @param array<int|string>|array<string, mixed>|int|string|null $cids
+ * @param CRM_Core_DAO|string|null $job
+ * @param array<string, mixed> $tokens
+ * @param string|null $context
+ *
+ * @return void
  */
 function uimods_civicrm_tokenValues(&$values, $cids, $job = NULL, $tokens = [], $context = NULL): void {
   CRM_Uimods_NameTokens::tokenValues($values, $cids, $job, $tokens, $context);
@@ -183,9 +238,14 @@ function uimods_civicrm_tokenValues(&$values, $cids, $job = NULL, $tokens = [], 
 }
 
 /**
- * Implements hook_civicrm_apiWrappers().
+ * Hook implementation: hook_civicrm_apiWrappers().
  *
- * Hook implementation: API Wrapper
+ * API Wrapper
+ *
+ * @param array<int, object> $wrappers
+ * @param array<string, mixed> $apiRequest
+ *
+ * @return void
  */
 function uimods_civicrm_apiWrappers(&$wrappers, $apiRequest): void {
   if (class_exists('CRM_Gdprx_ConsentApiWrapper')) {
@@ -213,7 +273,11 @@ function uimods_civicrm_apiWrappers(&$wrappers, $apiRequest): void {
 }
 
 /**
- * Implements hook_civicrm_config().
+ * Hook implementation: hook_civicrm_config().
+ *
+ * @param CRM_Core_Config $config
+ *
+ * @return void
  *
  * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_config
  */
@@ -222,7 +286,7 @@ function uimods_civicrm_config(&$config): void {
 }
 
 /**
- * Implements hook_civicrm_install().
+ * Hook implementation: hook_civicrm_install().
  *
  * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_install
  */
@@ -231,7 +295,7 @@ function uimods_civicrm_install(): void {
 }
 
 /**
- * Implements hook_civicrm_enable().
+ * Hook implementation: hook_civicrm_enable().
  *
  * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_enable
  */
@@ -245,7 +309,12 @@ function uimods_civicrm_enable(): void {
 }
 
 /**
- * Implements hook_civicrm_alterMailParams().
+ * Hook implementation: hook_civicrm_alterMailParams().
+ *
+ * @param array<string, mixed> $params
+ * @param string|null $context
+ *
+ * @return void
  *
  * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_alterMailParams/
  */
@@ -259,7 +328,16 @@ function uimods_civicrm_alterMailParams(&$params, $context): void {
 }
 
 /**
- * Implements hook_civicrm_links().
+ * Hook implementation: hook_civicrm_links().
+ *
+ * @param string $op
+ * @param string $objectName
+ * @param int|string|null $objectId
+ * @param array<int|string, array<string, mixed>> $links
+ * @param int|null $mask
+ * @param array<string, mixed>|null $values
+ *
+ * @return void
  *
  * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_links
  */
@@ -278,7 +356,15 @@ function uimods_civicrm_links($op, $objectName, $objectId, &$links, &$mask, &$va
 }
 
 /**
- * Implements hook_civicrm_unsubscribeGroups().
+ * Hook implementation: hook_civicrm_unsubscribeGroups().
+ *
+ * @param string $op
+ * @param int|string|null $mailingId
+ * @param int|string $contactId
+ * @param array<int|string> $groups
+ * @param array<int|string> $baseGroups
+ *
+ * @return void
  *
  * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_unsubscribeGroups/
  */
@@ -289,7 +375,12 @@ function uimods_civicrm_unsubscribeGroups($op, $mailingId, $contactId, &$groups,
 }
 
 /**
- * Implements hook_civicrm_searchTasks().
+ * Hook implementation: hook_civicrm_searchTasks().
+ *
+ * @param string $objectType
+ * @param array<int|string, array<string, mixed>> $tasks
+ *
+ * @return void
  *
  * @link https://docs.civicrm.org/dev/en/master/hooks/hook_civicrm_searchTasks
  */
@@ -304,7 +395,11 @@ function uimods_civicrm_searchTasks($objectType, &$tasks): void {
 }
 
 /**
- * Implements hook_civicrm_alterMenu().
+ * Hook implementation: hook_civicrm_alterMenu().
+ *
+ * @param array<string, mixed> $items
+ *
+ * @return void
  *
  * @link https://docs.civicrm.org/dev/en/master/hooks/hook_civicrm_searchTasks
  */
