@@ -18,16 +18,13 @@
   <version>1.3.19-dev</version>
   <develStage>dev</develStage>
   <compatibility>
-    <ver>4.7</ver>
+    <ver>5.76</ver>
   </compatibility>
   <comments/>
   <civix>
     <namespace>CRM/Uimods</namespace>
     <format>25.01.1</format>
   </civix>
-  <requires>
-    <ext>legacycode</ext>
-  </requires>
   <classloader>
     <psr0 prefix="CRM_" path="."/>
     <psr4 prefix="Civi\" path="Civi"/>

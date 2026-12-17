@@ -1,0 +1,253 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 3
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Cannot access offset ''Address\.address_country_int'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Cannot access offset ''Address\.address_master'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Cannot access offset ''Address\.address_master_1'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Cannot access offset ''Address\.address_master_2'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Cannot access offset ''values'' on array\|int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Method CRM_Uimods_AddressTokens\:\:getLocationTypeMap\(\) should return array\<int\|string, string\> but returns array\<string\|null\>\.$#'
+			identifier: return.type
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Parameter \#1 \$id of static method CRM_Core_PseudoConstant\:\:country\(\) expects bool\|int, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Parameter \#1 \$string of function substr expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Parameter \#1 \$token_list of static method CRM_Uimods_AddressTokens\:\:includesIntlToken\(\) expects array\<string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Parameter \#1 \$token_list of static method CRM_Uimods_AddressTokens\:\:includesMasterTokens\(\) expects array\<string\>, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function preg_replace expects array\<float\|int\|string\>\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Part \$token \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 7
+			path: CRM/Uimods/AddressTokens.php
+
+		-
+			message: '#^Cannot access offset ''id'' on array\|int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: CRM/Uimods/Config.php
+
+		-
+			message: '#^Cannot access offset ''values'' on array\|int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/Config.php
+
+		-
+			message: '#^Part \$field\[''id''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: CRM/Uimods/Config.php
+
+		-
+			message: '#^Cannot access offset ''values'' on array\|int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 6
+			path: CRM/Uimods/EmployerRelationship.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: CRM/Uimods/EmployerRelationship.php
+
+		-
+			message: '#^Parameter \#1 \$message of function error_log expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CRM/Uimods/EmployerRelationship.php
+
+		-
+			message: '#^Cannot access offset ''approval_status_id'' on array\|int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/MailingPermission.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: CRM/Uimods/MailingPermission.php
+
+		-
+			message: '#^Parameter \#1 \$contact_id of static method CRM_Uimods_EmployerRelationship\:\:getCurrentEmployerHTML\(\) expects int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CRM/Uimods/MinorChanges.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function str_replace expects array\<string\>\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CRM/Uimods/MinorChanges.php
+
+		-
+			message: '#^Cannot access offset ''Contact\.organization_name_1'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/NameTokens.php
+
+		-
+			message: '#^Cannot access offset ''Contact\.organization_name_2'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/NameTokens.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of function in_array expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CRM/Uimods/NameTokens.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 4
+			path: CRM/Uimods/OrganisationName.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function str_replace expects array\<string\>\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 3
+			path: CRM/Uimods/OrganisationName.php
+
+		-
+			message: '#^Cannot access offset ''count'' on array\|int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/RegexTokens.php
+
+		-
+			message: '#^Cannot access offset ''values'' on array\|int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: CRM/Uimods/RegexTokens.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: api/v3/Contact/Derivegenderfromprefix.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$prefix_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: api/v3/Contact/Derivegenderfromprefix.php
+
+		-
+			message: '#^Argument of an invalid type array\|null supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: api/v3/Contact/Derivegenderfromprefix.php
+
+		-
+			message: '#^Call to an undefined method object\:\:fetch\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: api/v3/Contact/Derivegenderfromprefix.php
+
+		-
+			message: '#^Cannot access offset ''api\.required'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: api/v3/Contact/Derivegenderfromprefix.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: api/v3/Contact/Derivegenderfromprefix.php
+
+		-
+			message: '#^Only booleans are allowed in &&, string\|false given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: uimods.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function strstr expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: uimods.php
+
+		-
+			message: '#^Parameter \#2 \$form of static method CRM_Uimods_MinorChanges\:\:buildFormHook\(\) expects CRM_Core_Form, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: uimods.php
+
+		-
+			message: '#^Parameter &\$form by\-ref type of function uimods_civicrm_buildForm\(\) expects CRM_Core_Form, object given\.$#'
+			identifier: parameterByRef.type
+			count: 2
+			path: uimods.php

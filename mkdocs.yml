@@ -1,0 +1,27 @@
+site_name: HBS Modifikationen
+site_description: Systemanpassung für die Heinrich-Böll-Stifung
+site_author: SYSTOPIA
+repo_url: https://github.com/systopia/de.boell.civicrm.uimods
+
+theme:
+  name: material
+
+nav:
+  - Introduction: index.md
+
+markdown_extensions:
+  - attr_list
+  - admonition
+  - def_list
+  - codehilite
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.tilde
+  - pymdownx.betterem
+  - pymdownx.mark
+
+plugins:
+  - search:
+      lang: en

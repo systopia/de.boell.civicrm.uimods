@@ -137,7 +137,7 @@ function _uimods_civix_civicrm_enable(): void {
  */
 function _uimods_civix_insert_navigation_menu(&$menu, $path, $item) {
   // If we are done going down the path, insert menu
-  if (empty($path)) {
+  if ($path === '' || $path === NULL) {
     $menu[] = [
       'attributes' => array_merge([
         'label' => $item['name'] ?? NULL,
