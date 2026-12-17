@@ -39,8 +39,8 @@ function civicrm_api3_contact_derivegenderfromprefix($params): array {
 
   $gendersMap = _civicrm_api3_contact_derivegenderfromprefix_get_options_map('gender_id');
   $genders = [
-    'Male'   => $gendersMap['männlich'] ?? $gendersMap['Male'] ?? NULL,
-    'Female' => $gendersMap['weiblich'] ?? $gendersMap['Female'] ?? NULL,
+    'Male'   => $gendersMap['Male'] ?? NULL,
+    'Female' => $gendersMap['Female'] ?? NULL,
   ];
 
   if ($genders['Male'] === NULL || $genders['Female'] === NULL) {

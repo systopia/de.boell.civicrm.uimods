@@ -174,6 +174,7 @@ function uimods_civicrm_buildForm($formName, &$form) {
       break;
 
     case 'CRM_Contact_Form_Merge':
+      /** @var CRM_Contact_Form_Merge $form */
       CRM_Uimods_MergeAssistant::injectMergeWarnings($form);
       break;
 
@@ -223,8 +224,8 @@ function uimods_civicrm_tokens(&$tokens): void {
  *
  * New Tokens
  *
- * @param array<int|string, array<string, mixed>> $values
- * @param array<int|string>|array<string, mixed>|int|string|null $cids
+ * @param array<int, array<string, mixed>> $values
+ * @param list<int> $cids
  * @param CRM_Core_DAO|string|null $job
  * @param array<string, mixed> $tokens
  * @param string|null $context
@@ -267,7 +268,7 @@ function uimods_civicrm_apiWrappers(&$wrappers, $apiRequest): void {
         'request::consent_note',
         'now',
         'reply::id'
-          );
+      );
     }
   }
 }
@@ -392,17 +393,4 @@ function uimods_civicrm_searchTasks($objectType, &$tasks): void {
       }
     }
   }
-}
-
-/**
- * Hook implementation: hook_civicrm_alterMenu().
- *
- * @param array<string, mixed> $items
- *
- * @return void
- *
- * @link https://docs.civicrm.org/dev/en/master/hooks/hook_civicrm_searchTasks
- */
-function uimods_civicrm_alterMenu(&$items) {
-  CRM_Uimods_AdjustPagePermissions::handleAlterMenu($items);
 }

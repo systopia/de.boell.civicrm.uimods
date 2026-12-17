@@ -25,7 +25,7 @@ class CRM_Uimods_MergeAssistant {
   /**
    * Checks the current tuple for merge warnings and injects them as a popup
    *
-   * @param CRM_Core_Form|object $form
+   * @param CRM_Contact_Form_Merge $form
    *
    * @return void
    */
@@ -60,6 +60,7 @@ class CRM_Uimods_MergeAssistant {
     // check for shared address with the same type, see HBS-6456:
     //  step 1: get all addresses that have the type
     $conflicting_address_ids = [];
+    /** @var CRM_Core_DAO $conflicting_address_query */
     $conflicting_address_query = CRM_Core_DAO::executeQuery("
           SELECT
            main_address.id  AS main_address_id,

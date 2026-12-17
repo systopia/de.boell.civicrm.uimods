@@ -55,19 +55,7 @@ parameters:
 			path: CRM/Uimods/AddressTokens.php
 
 		-
-			message: '#^Parameter \#1 \$contact_ids of static method CRM_Uimods_AddressTokens\:\:loadAddresses\(\) expects array\<int\|string\>, array\<mixed\> given\.$#'
-			identifier: argument.type
-			count: 2
-			path: CRM/Uimods/AddressTokens.php
-
-		-
 			message: '#^Parameter \#1 \$id of static method CRM_Core_PseudoConstant\:\:country\(\) expects bool\|int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/AddressTokens.php
-
-		-
-			message: '#^Parameter \#1 \$string of function strlen expects string, int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: CRM/Uimods/AddressTokens.php
@@ -103,12 +91,6 @@ parameters:
 			path: CRM/Uimods/AddressTokens.php
 
 		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 11
-			path: CRM/Uimods/AddressTokens.php
-
-		-
 			message: '#^Cannot access offset ''id'' on array\|int\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
@@ -125,228 +107,6 @@ parameters:
 			identifier: encapsedStringPart.nonString
 			count: 1
 			path: CRM/Uimods/Config.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 5
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Binary operation "\." between ''custom_'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 2
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access an offset on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access offset ''count'' on array\|int\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access offset ''id'' on array\<string, mixed\>\|int\|string\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access offset ''id'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access offset ''value'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access offset ''values'' on array\|int\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access offset \-1 on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot access offset int\|non\-empty\-string on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Cannot cast array\|int to string\.$#'
-			identifier: cast.string
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Method CRM_Uimods_CustomData\:\:getCustomField\(\) should return array\<string, mixed\>\|null but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Method CRM_Uimods_CustomData\:\:getCustomFieldsForGroups\(\) should return array\<int, array\<string, mixed\>\> but returns list\<mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Method CRM_Uimods_CustomData\:\:getGroup2Name\(\) should return array\<int\|string, string\> but returns array\<int\|string, string\>\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Method CRM_Uimods_CustomData\:\:getGroup2TableName\(\) should return array\<int\|string, string\> but returns array\<int\|string, string\>\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Offset ''custom_group_id'' might not exist on array\<string, mixed\>\|null\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Offset ''id'' might not exist on array\<string, mixed\>\|string\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
-			identifier: if.condNotBoolean
-			count: 4
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$custom_group_id of static method CRM_Uimods_CustomData\:\:getGroupName\(\) expects int\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$data of method CRM_Uimods_CustomData\:\:translateStrings\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$data of method CRM_Uimods_CustomData\:\:translateStrings\(\) expects array\<string, mixed\>, mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$data of static method CRM_Uimods_CustomData\:\:labelCustomFields\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$entity_type of method CRM_Uimods_CustomData\:\:createEntity\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$entity_type of method CRM_Uimods_CustomData\:\:identifyEntity\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$entity_type of method CRM_Uimods_CustomData\:\:updateEntity\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$group_id of static method CRM_Uimods_CustomData\:\:getGroupSpecs\(\) expects int\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$json of function json_decode expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$json of function json_decode expects string, string\|false given\.$#'
-			identifier: argument.type
-			count: 3
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#1 \$string of function substr expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#2 \$label of static method CRM_Uimods_CustomData\:\:getOptionValue\(\) expects int\|string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Parameter \#3 \$current_data of method CRM_Uimods_CustomData\:\:updateEntity\(\) expects array\<string, mixed\>, array\<string, mixed\>\|string given\.$#'
-			identifier: argument.type
-			count: 5
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Part \$customFieldSpec\[''option_group_id''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Part \$custom_field\[''name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Part \$data\[''entity''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 6
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Static property CRM_Uimods_CustomData\:\:\$custom_group_cache \(array\<string, array\<string, mixed\>\>\) does not accept array\<int\|string, array\<string, mixed\>\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: CRM/Uimods/CustomData.php
-
-		-
-			message: '#^Static property CRM_Uimods_CustomData\:\:\$custom_group_cache \(array\<string, array\<string, mixed\>\>\) does not accept array\<int\|string, array\>\.$#'
-			identifier: assign.propertyType
-			count: 2
-			path: CRM/Uimods/CustomData.php
 
 		-
 			message: '#^Cannot access offset ''values'' on array\|int\.$#'
@@ -379,36 +139,6 @@ parameters:
 			path: CRM/Uimods/MailingPermission.php
 
 		-
-			message: '#^Access to an undefined property object\:\:\$_cid\.$#'
-			identifier: property.notFound
-			count: 1
-			path: CRM/Uimods/MergeAssistant.php
-
-		-
-			message: '#^Access to an undefined property object\:\:\$_oid\.$#'
-			identifier: property.notFound
-			count: 1
-			path: CRM/Uimods/MergeAssistant.php
-
-		-
-			message: '#^Access to an undefined property object\:\:\$main_address_id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: CRM/Uimods/MergeAssistant.php
-
-		-
-			message: '#^Access to an undefined property object\:\:\$other_address_id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: CRM/Uimods/MergeAssistant.php
-
-		-
-			message: '#^Call to an undefined method object\:\:fetch\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: CRM/Uimods/MergeAssistant.php
-
-		-
 			message: '#^Parameter \#1 \$contact_id of static method CRM_Uimods_EmployerRelationship\:\:getCurrentEmployerHTML\(\) expects int\|string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -439,12 +169,6 @@ parameters:
 			path: CRM/Uimods/NameTokens.php
 
 		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 4
-			path: CRM/Uimods/NameTokens.php
-
-		-
 			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, string\|null given\.$#'
 			identifier: argument.type
 			count: 4
@@ -455,18 +179,6 @@ parameters:
 			identifier: argument.type
 			count: 3
 			path: CRM/Uimods/OrganisationName.php
-
-		-
-			message: '#^Argument of an invalid type array\<mixed\>\|int\|string\|null supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: CRM/Uimods/OtherTokens.php
-
-		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 2
-			path: CRM/Uimods/OtherTokens.php
 
 		-
 			message: '#^Cannot access offset ''count'' on array\|int\.$#'

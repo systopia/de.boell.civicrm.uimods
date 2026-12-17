@@ -39,9 +39,9 @@ class CRM_Uimods_OtherTokens {
   /**
    * Handles civicrm_tokenValues hook
    *
-   * @param array<int|string, array<string, mixed>> $values
+   * @param array<int, array<string, mixed>> $values
    *   array of values, keyed by contact id
-   * @param array<int|string>|array<string, mixed>|int|string|null $cids
+   * @param list<int> $cids
    *   array of contactIDs that the system needs values for.
    * @param CRM_Core_DAO|string|null $job
    *   the job_id

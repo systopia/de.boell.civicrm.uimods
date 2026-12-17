@@ -37,9 +37,9 @@ class CRM_Uimods_NameTokens {
   /**
    * Handles civicrm_tokenValues hook
    *
-   * @param array<int|string, array<string, mixed>> $values
+   * @param array<int, array<string, mixed>> $values
    *   array of values, keyed by contact id
-   * @param array<int|string>|array<string, mixed>|int|string|null $cids
+   * @param list<int> $cids
    *   array of contactIDs that the system needs values for.
    * @param CRM_Core_DAO|string|null $job
    *   the job_id
@@ -68,6 +68,7 @@ class CRM_Uimods_NameTokens {
       error_log('Cannot interpret cids: ' . json_encode($cids));
       return;
     }
+    $contact_ids = array_map('intval', $contact_ids);
 
     // check if we need to spring into action...
     if (isset($tokens['Contact']) && (
